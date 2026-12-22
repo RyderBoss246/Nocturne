@@ -1,0 +1,39 @@
+NOCTURNE - a music player for Windows
+=====================================
+
+START
+1. Unpack the whole zip first (right-click it > Extract All). It won't run from inside the zip.
+2. Open the folder "Nocturne" and double-click Nocturne.exe.
+3. Windows may say "Windows protected your PC", because Nocturne isn't signed by a company.
+   Click "More info", then "Run anyway". It only asks once.
+
+Keep Nocturne.exe and the "app" folder together. For a desktop icon, right-click Nocturne.exe >
+Show more options > Send to > Desktop (create shortcut).
+
+You need Windows 10 (2004 or newer) or Windows 11, 64-bit, and the internet. Nothing else to install.
+On its first start Nocturne fetches a small helper (yt-dlp, from github.com) that finds the songs, so
+the very first song can take a moment.
+
+MUSIC
+- YouTube Music and SoundCloud: just search and play, no account needed.
+  In Settings you can sign in to YouTube Music, or add your SoundCloud profile link, to see your library.
+- Files on your PC: click Import.
+- Spotify: needs Spotify Premium and your own free "Spotify app", which takes a few minutes, once.
+  Settings > Spotify > "Set up your own Spotify app" shows how.
+
+UPDATES
+When a new version is out, Nocturne shows what changed when you open it. Click "Update now" and it downloads,
+replaces itself and opens again. Your sign-ins, settings and queue stay. You can turn this off in Settings.
+
+NICE TO KNOW
+- Settings > appearance has the colours, ten ASCII backgrounds and two visualizers.
+- Your sign-ins and settings stay on your own PC.
+- To remove Nocturne, delete its folder. Your settings are in %AppData%\GlassPlayer and
+  %LocalAppData%\GlassPlayer; delete those too to leave nothing behind.
+  (Turn off "start with Windows" first, if you used it.)
+
+LICENCE
+Nocturne is a changed version of GlassPlayer by Jonzu00 (https://github.com/Jonzu00/GlassPlayer),
+changed in November and December 2026. It is free software under the GNU GPL version 3, comes without
+any warranty, and you may pass it on under the same licence. Its source code is in "Source code.zip".
+See the "Licences" folder for that and for the software it uses.

@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <PlatformTarget>x64</PlatformTarget>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RootNamespace>ShaderLab</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- the same files Nocturne uses: how sound becomes a spectrum, and the shapes the two visualizers draw -->
+    <Compile Include="..\..\..\GlassPlayer\Spectrum.cs;..\..\..\GlassPlayer\ValleyShape.cs;..\..\..\GlassPlayer\WavesShape.cs;..\..\..\GlassPlayer\TestMusic.cs" Link="app\%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

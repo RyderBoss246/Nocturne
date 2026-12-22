@@ -1,0 +1,12 @@
+Nocturne includes this software, unchanged:
+
+VLC / libvlc 3 (VideoLAN)      LGPL 2.1 or later    https://www.videolan.org   source: https://code.videolan.org/videolan/vlc
+  (only the parts that play music)
+LibVLCSharp 3 (VideoLAN)       LGPL 2.1 or later    https://code.videolan.org/videolan/LibVLCSharp
+.NET 8 runtime (Microsoft)     MIT                  see "Microsoft .NET licence.txt" and "Microsoft .NET third-party notices.txt"
+WebView2 SDK (Microsoft)       BSD 3-clause         https://www.nuget.org/packages/Microsoft.Web.WebView2
+NAudio (Mark Heath)            MIT                  https://github.com/naudio/NAudio
+YamlDotNet (Antoine Aubry)     MIT                  https://github.com/aaubry/YamlDotNet
+
+Not included, but fetched by Nocturne on its first start:
+yt-dlp                         Unlicense            https://github.com/yt-dlp/yt-dlp

@@ -10,15 +10,15 @@ namespace GlassPlayer;
 record WebState(bool Paused, int Position, int Duration, string? Uri, DateTime At);
 
 /// <summary>
-/// Runs Spotify's Web Playback SDK inside a tiny hidden WebView2, so Glass becomes its own Spotify device ("Glass").
+/// Runs Spotify's Web Playback SDK inside a tiny hidden WebView2, so Nocturne becomes its own Spotify device ("Nocturne").
 /// No Spotify desktop app is needed. Needs Spotify Premium.
 /// </summary>
 class WebPlayer
 {
     readonly WebView2 web;
     readonly Spotify sp;
-    readonly TaskCompletionSource<string> ready = new();
-    bool started;
+    TaskCompletionSource<string> ready = new();
+    bool started, gaveUp;
     WebState? last;
     string? deviceId;
 
@@ -30,26 +30,36 @@ class WebPlayer
         started = true;
         try
         {
+            if (web.CoreWebView2 != null) { web.CoreWebView2.Navigate(Page); return; } // a second try, see WaitReadyAsync
             var root = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "GlassPlayer");
             var site = Path.Combine(root, "site");
             Directory.CreateDirectory(site);
             File.WriteAllText(Path.Combine(site, "player.html"), Html);
+            // audio only: no GPU process, one renderer, no extensions - keeps the hidden browser small
             var env = await CoreWebView2Environment.CreateAsync(null, Path.Combine(root, "webview"),
-                new CoreWebView2EnvironmentOptions("--autoplay-policy=no-user-gesture-required"));
+                new CoreWebView2EnvironmentOptions("--autoplay-policy=no-user-gesture-required --disable-gpu --renderer-process-limit=1 --disable-extensions --disable-background-networking"));
             await web.EnsureCoreWebView2Async(env);
-            web.CoreWebView2.SetVirtualHostNameToFolderMapping("glass.local", site, CoreWebView2HostResourceAccessKind.Allow);
+            try { web.CoreWebView2!.MemoryUsageTargetLevel = CoreWebView2MemoryUsageTargetLevel.Low; } catch { }
+            web.CoreWebView2!.SetVirtualHostNameToFolderMapping("glass.local", site, CoreWebView2HostResourceAccessKind.Allow);
             web.CoreWebView2.WebMessageReceived += OnMessage;
-            web.CoreWebView2.Navigate("https://glass.local/player.html");
+            web.CoreWebView2.Navigate(Page);
         }
         catch (Exception ex) { ready.TrySetException(ex); }
     }
 
+    const string Page = "https://glass.local/player.html";
+
+    /// <summary>Its Spotify device id, or null if it isn't ready in time.</summary>
     public async Task<string?> WaitReadyAsync(TimeSpan timeout)
     {
+        if (gaveUp && !ready.Task.IsCompletedSuccessfully) { started = false; ready = new(); } // it couldn't load last time (no internet, say): load it again
+        gaveUp = false;
         await StartAsync();
-        var done = await Task.WhenAny(ready.Task, Task.Delay(timeout));
-        if (done != ready.Task || ready.Task.IsFaulted) return null;
-        return deviceId;
+        var asked = ready.Task;
+        var done = await Task.WhenAny(asked, Task.Delay(timeout));
+        if (done == asked && !asked.IsFaulted) return deviceId;
+        gaveUp = true;
+        return null;
     }
 
     async void OnMessage(object? s, CoreWebView2WebMessageReceivedEventArgs e)
@@ -104,7 +114,7 @@ window.chrome.webview.addEventListener('message', function (e) {
 });
 window.onSpotifyWebPlaybackSDKReady = function () {
   player = new Spotify.Player({
-    name: 'Glass', volume: 0.8,
+    name: 'Nocturne', volume: 0, // silent until Nocturne sets the real level, just before the first song
     getOAuthToken: function (cb) { tokenCb = cb; post({ type: 'need_token' }); }
   });
   player.addListener('ready', function (d) { post({ type: 'ready', device: d.device_id }); });

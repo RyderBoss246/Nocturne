@@ -3,16 +3,51 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
     <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>Nocturne</AssemblyName>
+    <Product>Nocturne</Product>
+    <!-- raise this for every version you publish (pack.ps1 and the update notice go by it) -->
+    <Version>1.0.0</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <ApplicationIcon>Nocturne.ico</ApplicationIcon>
     <PlatformTarget>x64</PlatformTarget>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>GlassPlayer</RootNamespace>
+    <!-- a second thread for tidying memory pays off in large programs; this one is small -->
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <!-- Nocturne is an x64 program, so it doesn't need VLC for other processors -->
+    <VlcWindowsX86Enabled>false</VlcWindowsX86Enabled>
+    <VlcWindowsArm64Enabled>false</VlcWindowsArm64Enabled>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="8.0.0" />
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.*" />
+    <PackageReference Include="NAudio.Wasapi" Version="2.2.1" />
     <PackageReference Include="LibVLCSharp" Version="3.*" />
     <PackageReference Include="VideoLAN.LibVLC.Windows" Version="3.*" />
     <None Update="config.json" CopyToOutputDirectory="PreserveNewest" />
+    <PackageReference Include="YamlDotNet" Version="18.1.1" />
+    <Resource Include="Nocturne.ico" />
+    <!-- compiled from the .hlsl files beside them: shaderlab build GlassPlayer\Shaders (tests\tools\shaderlab) -->
+    <Resource Include="Shaders\*.ps" />
+    <!-- WPF and Windows Forms share type names; only the tray icon uses Windows Forms, by its full name -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- only the parts of VLC that play music: from the web and from files, no video (tests/formats.ps1 plays every kind of file) -->
+    <VlcWindowsX64IncludeFiles Include="libvlc.dll;libvlccore.dll" />
+    <VlcWindowsX64IncludeFiles Include="plugins\access\libfilesystem_plugin.dll;plugins\access\libhttp_plugin.dll;plugins\access\libhttps_plugin.dll" />
+    <VlcWindowsX64IncludeFiles Include="plugins\audio_filter\libaudio_format_plugin.dll;plugins\audio_filter\libequalizer_plugin.dll;plugins\audio_filter\libscaletempo_plugin.dll;plugins\audio_filter\libscaletempo_pitch_plugin.dll;plugins\audio_filter\libsimple_channel_mixer_plugin.dll;plugins\audio_filter\libtrivial_channel_mixer_plugin.dll;plugins\audio_filter\libspeex_resampler_plugin.dll;plugins\audio_filter\libugly_resampler_plugin.dll" />
+    <VlcWindowsX64IncludeFiles Include="plugins\audio_mixer\libfloat_mixer_plugin.dll;plugins\audio_mixer\libinteger_mixer_plugin.dll" />
+    <VlcWindowsX64IncludeFiles Include="plugins\audio_output\libmmdevice_plugin.dll;plugins\audio_output\libwasapi_plugin.dll;plugins\audio_output\libdirectsound_plugin.dll;plugins\audio_output\libwaveout_plugin.dll;plugins\audio_output\libadummy_plugin.dll;plugins\audio_output\libafile_plugin.dll" />
+    <VlcWindowsX64IncludeFiles Include="plugins\codec\libavcodec_plugin.dll;plugins\codec\libopus_plugin.dll;plugins\codec\libvorbis_plugin.dll;plugins\codec\libmpg123_plugin.dll;plugins\codec\libflac_plugin.dll;plugins\codec\libaraw_plugin.dll;plugins\codec\libadpcm_plugin.dll;plugins\codec\libg711_plugin.dll;plugins\codec\libspeex_plugin.dll" />
+    <VlcWindowsX64IncludeFiles Include="plugins\demux\libadaptive_plugin.dll;plugins\demux\libaiff_plugin.dll;plugins\demux\libasf_plugin.dll;plugins\demux\libau_plugin.dll;plugins\demux\libcaf_plugin.dll;plugins\demux\libes_plugin.dll;plugins\demux\libflacsys_plugin.dll;plugins\demux\libmkv_plugin.dll;plugins\demux\libmp4_plugin.dll;plugins\demux\libogg_plugin.dll;plugins\demux\libts_plugin.dll;plugins\demux\libtta_plugin.dll;plugins\demux\libwav_plugin.dll" />
+    <VlcWindowsX64IncludeFiles Include="plugins\keystore\libmemory_keystore_plugin.dll" />
+    <VlcWindowsX64IncludeFiles Include="plugins\meta_engine\libtaglib_plugin.dll;plugins\meta_engine\libfolder_plugin.dll" />
+    <VlcWindowsX64IncludeFiles Include="plugins\misc\libgnutls_plugin.dll;plugins\misc\libxml_plugin.dll" />
+    <VlcWindowsX64IncludeFiles Include="plugins\packetizer\libpacketizer_copy_plugin.dll;plugins\packetizer\libpacketizer_dts_plugin.dll;plugins\packetizer\libpacketizer_flac_plugin.dll;plugins\packetizer\libpacketizer_mlp_plugin.dll;plugins\packetizer\libpacketizer_mpeg4audio_plugin.dll;plugins\packetizer\libpacketizer_mpegaudio_plugin.dll" />
+    <VlcWindowsX64IncludeFiles Include="plugins\stream_filter\libcache_block_plugin.dll;plugins\stream_filter\libcache_read_plugin.dll;plugins\stream_filter\libinflate_plugin.dll;plugins\stream_filter\libprefetch_plugin.dll;plugins\stream_filter\libskiptags_plugin.dll" />
   </ItemGroup>
 </Project>

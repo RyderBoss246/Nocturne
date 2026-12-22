@@ -1,51 +1,28 @@
-# GlassPlayer
+# Nocturne
 
-A simple music player for Windows with a clean look inspired by Windows 11. Supports Spotify, SoundCloud and local music files.
+A light music player for Windows that plays Spotify, YouTube Music, SoundCloud and your own files from one queue.
 
-## Features
+**[Download the newest version](../../releases/latest)** (Nocturne.zip), unpack it and open `Nocturne.exe`. Nothing to install. It needs Windows 10 (2004 or newer) or 11, 64-bit. When a newer version is out, Nocturne shows what changed and updates itself with one click.
 
-- Windows 11 Acrylic styling
-- Spotify support
-- SoundCloud support
-- Play local music files
-- Simple and clean interface
+Windows may say "Windows protected your PC", because Nocturne isn't signed by a company: click *More info*, then *Run anyway*.
 
-## Getting started
+## What it does
 
-### Download
+- One queue for all services, with crossfade between them, autoplay of similar songs, and drag to reorder
+- Synced lyrics, equalizer, playback speed, sleep timer, keyboard shortcuts
+- Two visualizers (Waves and Valley) and ten ASCII backgrounds, in any colour
+- Songs stream from their service: nothing is downloaded
 
-You can find the source code here:
+## Spotify
 
-[GlassPlayer on GitHub](https://github.com/Jonzu00/GlassPlayer)
+Spotify needs Spotify Premium and your own free app in the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard). Settings > Spotify > *Set up your own Spotify app* walks you through it; it takes a few minutes, once. YouTube Music and SoundCloud work without an account.
 
-### Building from source
+## Building it
 
-You'll need Windows and Visual Studio with the .NET desktop development tools installed.
+With the .NET 8 SDK on Windows: `dotnet build GlassPlayer/GlassPlayer.csproj -c Release`. `pack.ps1` makes the zip, `publish.ps1` publishes a version.
 
-1. Clone the repository or download the source code.
-2. Open the project folder.
-3. Open the `.csproj` file in Visual Studio, if available.
-4. Let Visual Studio restore the required NuGet packages.
-5. Select `Release` as the build configuration.
-6. Build the project.
+## Credits and licence
 
-You can find the compiled files in the project's output folder, usually under `bin/Release`.
+**Nocturne is a changed version of [GlassPlayer](https://github.com/Jonzu00/GlassPlayer) by Jonzu00**, changed in November and December 2026. Like GlassPlayer, it is free software under the GNU General Public License v3.0, without any warranty: see [LICENSE](LICENSE). The other software it uses is listed in [packaging/Other software.txt](packaging/Other%20software.txt).
 
-## Spotify setup
-
-If you want to use Spotify, you'll need your own Spotify Developer API credentials.
-
-1. Go to the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard).
-2. Log in and create a new app.
-3. Copy your Client ID.
-4. Add it to the configuration used by GlassPlayer.
-
-Make sure to follow the Spotify setup required by the project. Keep any private credentials secure and don't upload them to GitHub.
-
-## Local music
-
-You can also use GlassPlayer to listen to music stored on your computer, without setting up Spotify.
-
-## License
-
-GlassPlayer is licensed under the GNU General Public License v3.0. See [LICENSE](LICENSE) for more information.
+Nocturne isn't made or approved by Spotify, YouTube or SoundCloud.

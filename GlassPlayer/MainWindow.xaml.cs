@@ -52,7 +52,7 @@ public partial class MainWindow : Window
         _ = Task.Run(async () => { try { await Dlp.EnsureAsync(); } catch { } }); // get yt-dlp ready before the first song is clicked
         cfg.SpotifyClientId ??= Config.Get("SPOTIFY_CLIENT_ID"); // from config.json, once
         soundCloud = new SoundCloud();
-        spotify = FakeProvider.Audio != null ? new FakeSpotify() : new Spotify { PreferApp = cfg.SpotifyApp, ClientId = cfg.SpotifyClientId };
+        spotify = FakeProvider.Audio != null ? new FakeSpotify(cfg.SpotifyClientId) : new Spotify(cfg.SpotifyClientId) { PreferApp = cfg.SpotifyApp };
         foreach (IProvider p in new IProvider[] { new YouTubeMusic(), soundCloud, spotify, new LocalFiles() })
             providers[p.Name] = FakeProvider.Audio != null && p is (YouTubeMusic or SoundCloud) ? new FakeProvider(p.Name) : p; // (made-up services: test runs only)
         Spotify.AutoLaunch = cfg.LaunchSpotify && !TestMode.Background;

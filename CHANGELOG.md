@@ -1,5 +1,9 @@
 # What changed in Nocturne
 
+## 1.0.1
+
+- Fixed: Spotify asked you to connect again every time you opened Nocturne
+
 ## 1.0.0
 
 The first public version.

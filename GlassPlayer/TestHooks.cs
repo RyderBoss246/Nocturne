@@ -60,7 +60,7 @@ sealed class FakeProvider : IProvider
 }
 
 /// <summary>A pretend Spotify for the same runs: a clock, a play state and a volume of its own. It is "signed in" only when a test says so.</summary>
-sealed class FakeSpotify : Spotify
+sealed class FakeSpotify(string? clientId) : Spotify(clientId)
 {
     const int Length = 26000;
     public bool In, Deaf;      // signed in; its player no longer reacts to "resume"

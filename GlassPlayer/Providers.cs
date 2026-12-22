@@ -652,11 +652,14 @@ class Spotify : IProvider
     const string Redirect = "http://127.0.0.1:5543/callback";
     const string Scopes = "streaming user-read-email user-read-private user-read-playback-state user-modify-playback-state " +
                           "playlist-read-private playlist-read-collaborative user-library-read user-top-read";
-    static readonly string Store = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "GlassPlayer", "spotify-v4.bin");
+    static readonly string Store = TestMode.Background ? AppSettings.Beside("spotify-v4.bin") // a test run has its own, and never sees yours
+        : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "GlassPlayer", "spotify-v4.bin");
 
-    string? id = Config.Get("SPOTIFY_CLIENT_ID");
+    string? id;
+    /// <param name="clientId">The Client ID you saved. Starting with it never touches the sign-in: only changing it does.</param>
+    public Spotify(string? clientId) => id = clientId;
     /// <summary>Which Spotify app to sign in through: everyone can make their own (Settings). A sign-in only works with its own app.</summary>
-    public string? ClientId { get => id; set { if (value == id) return; if (SignedIn) SignOut(); id = value; } }
+    public string? ClientId { get => id; set { if (value == id) return; if (HasSignIn) SignOut(); id = value; } }
     /// <summary>What to enter as "Redirect URI" in Spotify's developer dashboard.</summary>
     public const string RedirectUri = Redirect;
     /// <summary>The ID in what someone pasted, or null.</summary>
@@ -675,7 +678,8 @@ class Spotify : IProvider
     /// <summary>Slider position (see <see cref="VolumeCurve"/>) to apply before the next song starts playing.</summary>
     public double TargetVolume = 0.8;
     public Task<string> GetTokenAsync() => TokenAsync();
-    public virtual bool SignedIn => !TestMode.Background && (refresh != null || File.Exists(Store));
+    public virtual bool SignedIn => !TestMode.Background && HasSignIn;
+    bool HasSignIn => refresh != null || File.Exists(Store);
 
     // ---- sign-in ----
     static string B64(byte[] b) => Convert.ToBase64String(b).TrimEnd('=').Replace('+', '-').Replace('/', '_');

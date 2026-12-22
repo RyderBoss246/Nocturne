@@ -1,5 +1,11 @@
 # What changed in Nocturne
 
+## 1.1.0
+
+- The taskbar and the tray icon now show the song that's playing
+- New: a small card in the corner names each new song while you're in another window. Turn it on under Settings > window > "Show new songs in the corner"
+- New: right-click a song and choose "Copy song link" to send it to a friend
+
 ## 1.0.1
 
 - Fixed: Spotify asked you to connect again every time you opened Nocturne

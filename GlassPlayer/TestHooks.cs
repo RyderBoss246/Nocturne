@@ -321,6 +321,25 @@ public partial class MainWindow
                 SpotifySetup.IsExpanded = true;
                 if (a[1] != "?") { SpotifyIdBox.Text = a[1]; SpotifyIdSave_Click(this, new RoutedEventArgs()); }
                 return $"{SpotifyIdNote.Text}|{spotify.ClientId}";
+            case "names": // the taskbar's text | the tray icon's
+                return $"{Title}|{TrayText(Title)}";
+            case "traytext":
+                return TrayText(a[1]);
+            case "card": // card| what the corner card shows; card|C:\\x.png also saves its picture
+                if (card != null && a[1].Length > 0)
+                {
+                    var el = (FrameworkElement)card.Content;
+                    var pic = new System.Windows.Media.Imaging.RenderTargetBitmap((int)el.ActualWidth * 2, (int)el.ActualHeight * 2, 192, 192, PixelFormats.Pbgra32);
+                    pic.Render(el);
+                    var png = new System.Windows.Media.Imaging.PngBitmapEncoder { Frames = { System.Windows.Media.Imaging.BitmapFrame.Create(pic) } };
+                    using var f = System.IO.File.Create(a[1]);
+                    png.Save(f);
+                }
+                return card?.Now ?? "none";
+            case "link": // link|service|id|address: what "Copy song link" would copy
+                return SongLink(new Track(a[2], "", "", null, null, a[1], a[3])) ?? "none";
+            case "copied":
+                return copied ?? "";
             case "webview": // the version of the browser part that Spotify and the YouTube sign-in use (opens nothing)
                 return Microsoft.Web.WebView2.Core.CoreWebView2Environment.GetAvailableBrowserVersionString();
             case "lyricsfile": // lyricsfile|<path>: how many lines with word timing it finds in that file

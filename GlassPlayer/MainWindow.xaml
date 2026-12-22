@@ -1197,6 +1197,13 @@
                         </Grid>
                         <Grid Margin="0,14,0,0">
                             <StackPanel VerticalAlignment="Center" Margin="0,0,64,0">
+                                <TextBlock Text="Show new songs in the corner" FontSize="14"/>
+                                <TextBlock Text="A small card names the song for a few seconds while you're in another window. It never takes a click or the focus. Games in exclusive full screen hide it." FontSize="12" Opacity=".55" TextWrapping="Wrap"/>
+                            </StackPanel>
+                            <ToggleButton x:Name="CardToggle" Tag="SongCard" Style="{StaticResource Switch}" HorizontalAlignment="Right" VerticalAlignment="Center" AutomationProperties.Name="Show new songs in the corner" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
+                        </Grid>
+                        <Grid Margin="0,14,0,0">
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,64,0">
                                 <TextBlock Text="Remember window size and position" FontSize="14"/>
                                 <TextBlock Text="Reopen where you left it" FontSize="12" Opacity=".55" TextWrapping="Wrap"/>
                             </StackPanel>

@@ -39,6 +39,8 @@ class AppSettings
     public string? SoundCloudProfile { get; set; }
     /// <summary>The Client ID of the Spotify app to sign in through (not a password). Kept here so a new version doesn't lose it.</summary>
     public string? SpotifyClientId { get; set; }
+    /// <summary>Name each new song on a small card in the corner of the screen while another window is in front.</summary>
+    public bool SongCard { get; set; }
     /// <summary>Look once a day whether a newer Nocturne is out.</summary>
     public bool CheckUpdates { get; set; } = true;
     public double Volume { get; set; } = 0.8;

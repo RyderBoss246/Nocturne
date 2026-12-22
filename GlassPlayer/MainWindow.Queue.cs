@@ -267,6 +267,7 @@ public partial class MainWindow
                 Add("\uE893", "Play next", () => { pb.PlayNext(t); Status.Text = $"Playing next: {t.Title}"; });
                 Add("\uE710", "Add to queue", () => { pb.Enqueue(t); Status.Text = $"Added to queue: {t.Title}"; });
                 if (t.Source != "Local") Add("\uE93E", "Play songs like this", () => _ = pb.StartRadio(t));
+                if (SongLink(t) is { } link) Add("\uE71B", "Copy song link", () => _ = CopyLinkAsync(link));
                 return true;
             case PlaylistRef p:
                 Add("\uE8E5", "Open", () => _ = OpenPlaylistAsync(p));
@@ -290,6 +291,7 @@ public partial class MainWindow
                     Add("\uE711", "Remove", () => pb.Remove(q));
                 }
                 if (q.Source != "Local") Add("\uE93E", "Play songs like this", () => _ = pb.StartRadio(q.T));
+                if (SongLink(q.T) is { } url) Add("\uE71B", "Copy song link", () => _ = CopyLinkAsync(url));
                 return menu.Items.Count > 0;
             }
             default: return false;

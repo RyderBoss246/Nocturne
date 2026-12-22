@@ -207,7 +207,7 @@ public partial class MainWindow
         tray = new WinForms.NotifyIcon
         {
             Icon = System.Drawing.Icon.ExtractAssociatedIcon(Environment.ProcessPath!),
-            Text = "Nocturne",
+            Text = TrayText(Title),
             Visible = true,
             ContextMenuStrip = menu,
         };

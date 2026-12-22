@@ -100,6 +100,7 @@ public partial class MainWindow : Window
 
         InitAscii();
         InitWindowOptions();
+        InitSong(); // the song on the taskbar, the corner card and links (MainWindow.Song.cs)
         InitUpdates(); // is there a newer Nocturne? (MainWindow.Updates.cs)
         ready = true;
         AllBtn.IsChecked = true;
@@ -693,6 +694,8 @@ public partial class MainWindow : Window
         UpdateEqUi();    // and without the equalizer
         songLength = t.DurationMs;
         _ = LoadLyricsAsync(t);
+        NameSong();
+        ShowSongCard(t);
         visWhenPlaying = pb.Held; // a song that only waits for you opens it once you press play
         if (cfg.AutoVisualizer && !visOpen && !pb.Held && !TestMode.Background) ToggleVisualizer(true);
     }
@@ -1160,6 +1163,7 @@ public partial class MainWindow : Window
         {
             case "Autoplay": cfg.Autoplay = on; pb.AutoAdvance = on; break;
             case "Radio": cfg.Radio = on; pb.RadioEnabled = on; break;
+            case "SongCard": cfg.SongCard = on; break;
             case "Updates": cfg.CheckUpdates = on; break;
             case "Launch": cfg.LaunchSpotify = on; Spotify.AutoLaunch = on; break;
             case "Volume": cfg.RememberVolume = on; break;
